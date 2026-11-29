@@ -94,7 +94,7 @@ description: 'Use when any request touches Bexio through a bexio_* connector: lo
 | 429 / timeout / 5xx | connector never retries writes; no blind retry → read back first (may be processed, n.d.) |
 | read back: created | report id; no repeat |
 | read back: not created | identical re-send ≤ 15 min only returns the cached result (no Bexio call) → after 15 min or changed payload: gated → step 1 · ungated → call again |
-| result text starts `Deduplicated:` (identical write ≤ 15 min, no Bexio call) | report the earlier result |
+| result text starts `Deduplicated:` (identical write ≤ 15 min, no Bexio call) | read back first → rows above; never report the earlier result unread |
 
 ### 3.4 Skill pre-checks (not checked by the connector)
 - Gated → finding = ⚑ in the preview · ungated → checked before the call, finding = report line, no question.

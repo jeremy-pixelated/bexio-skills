@@ -1,10 +1,16 @@
 """Build freigaben.html: Bexio write actions and their gate (German, static page).
 Inputs (this folder): write-actions.json (connector action list), texte_de.py (one German sentence per action), template.html.
-Guard: gated set + classes must equal core skill §3.1 (13 rows + the bills-with-payment line), every action needs a German text. Run: python3 gen.py [--check]"""
-import json, html, re, sys, pathlib
+Guard: unconditional gates and classes must match across core skill §3.1, write-actions.json and the reference generator mapping. Also checks the bills-with-payment line and German action texts. Run: python3 gen.py [--check]"""
+import json, html, re, sys, pathlib, runpy
+args = sys.argv[1:]
+if args not in ([], ['--check']):
+    print('Usage: python3 gen.py [--check]', file=sys.stderr)
+    sys.exit(2)
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import texte_de
+TOOLS = HERE.parent / 'skills' / 'bexio' / 'tools'
+reference = runpy.run_path(str(TOOLS / 'gen_reference.py'))
 w = json.load(open(HERE / 'write-actions.json'))
 core = (HERE.parent / 'skills' / 'bexio' / 'SKILL.md').read_text()
 sec = core[core.index('### 3.1'):core.index('### 3.2')]
@@ -18,6 +24,11 @@ if skill_gated != data_gated or len(data_gated) != N_GATED or len(skill_rows) !=
 cls_drift = sorted(k for k in data_gated if skill_rows[k] != data_cls[k])
 if cls_drift:
     sys.exit(f'class drift vs core §3.1: {[(k, skill_rows[k], data_cls[k]) for k in cls_drift]}')
+reference['check_confirm'](json.loads((TOOLS / 'op-map.json').read_text())['tools'])
+ref_cls = reference['GATE_CLASS']
+if ref_cls != data_cls:
+    drift = sorted(k for k in ref_cls.keys() | data_cls.keys() if ref_cls.get(k) != data_cls.get(k))
+    sys.exit(f'op-map class drift vs core §3.1: {drift}')
 if not re.search(r'^- Also gated, class payment: `bexio_bills\.create` / `bexio_bills\.update` with a `payment` object', sec, re.M):
     sys.exit('core §3.1 lacks the bills-with-payment line (special case row on the page)')
 if set(data_cls.values()) - set(texte_de.CLS_DE):
@@ -77,7 +88,7 @@ page = ('<!doctype html>\n<html lang="de">\n<head>\n<meta charset="utf-8">\n<met
         '<style>html{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>\n'
         + body[:cut] + '\n</head>\n<body>\n' + body[cut:] + '\n</body>\n</html>\n')
 out = HERE / 'freigaben.html'
-if '--check' in sys.argv:
+if args == ['--check']:
     sys.exit(0 if out.exists() and out.read_text() == page else 'freigaben.html is stale: run python3 gen.py')
 out.write_text(page)
 print(f'freigaben.html: {n_yes} gated, {n_dir} direct, {len(rows)} rows')

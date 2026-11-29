@@ -73,11 +73,11 @@ description: 'Use when any request touches Bexio through a bexio_* connector: lo
 - Changes: `would_send`, before → after. Extra fields: segment gate row.
 3. One question, then stop: no tool call in the same turn.
 4. Explicit yes → same call without `dry_run`, `acknowledge_flags` = the dry run's `acknowledge_flags` (all, as returned) → report Bexio id + status from the response; read back (`get` / `list`) only if missing.
-5. Step 4 returns `needs_ok` (nothing written): if every code was in the approved preview → re-call once with the same arguments + that `needs_ok`'s `acknowledge_flags` (all, as returned), no question · a code not shown before → show only the new flag(s) → one yes → re-call · re-call returns `needs_ok` again → restart at step 1.
+5. Step 4 returns `needs_ok` (nothing written): if every flag's code and connector `message` match verbatim those of a flag in the approved preview → re-call once with the same arguments + that `needs_ok`'s `acknowledge_flags` (all, as returned), no question · otherwise show only the new or changed flag(s) → one yes → re-call · re-call returns `needs_ok` again → restart at step 1.
 
 | Case | Do |
 |---|---|
-| Yes later than `valid_for_s` after the dry run | repeat the dry run, no question → `would_send` + flags unchanged → step 4 · changed → new preview, one yes |
+| Yes later than `valid_for_s` after the dry run | repeat step 1, no question → full preview unchanged, including `pre_image` (amount, recipient, status) → step 4 · changed → new preview, one yes |
 | `acknowledge_flags` | only codes the connector returned for this exact call (tool, action, `resource`, arguments) ≤ 900 s ago, expiry per code · never self-made · never for another payload |
 | `next` in the dry-run result | describes the step-4 call; never replaces the yes |
 | Batch | one dry run per item → one numbered preview (company from item 1) → one yes naming the batch ("ja, alle 4") → exactly those items · added item → own dry run + preview |

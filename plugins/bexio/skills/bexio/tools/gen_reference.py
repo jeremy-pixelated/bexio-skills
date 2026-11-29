@@ -271,7 +271,9 @@ def gate_of(tool_meta, tool, action):
         return "**OK** %s" % GATE_CLASS["%s.%s" % (tool, action)]
     if action in meta.get("write", []):
         return "write"
-    return "read"
+    if action in meta.get("read", []):
+        return "read"
+    raise ValueError(f"unknown action in op-map: {tool}.{action}")
 
 
 def slug(tag):
@@ -282,12 +284,21 @@ def esc(text):
     return (text or "").replace("|", "\\|").replace("\n", " ").strip()
 
 
-def build(spec, opmap, fetched):
-    r = Resolver(spec)
+def check_confirm(opmap):
     tool_meta = opmap.get("tools", {})
     confirm = {"%s.%s" % (t, a) for t, m in tool_meta.items() for a in m.get("confirm", [])}
     if confirm != set(GATE_CLASS):
         sys.exit("gate drift op-map confirm vs GATE_CLASS: %s" % sorted(confirm ^ set(GATE_CLASS)))
+    for mapped in opmap.get("ops", {}).values():
+        for ta in mapped:
+            tool, _, action = ta.partition(".")
+            gate_of(tool_meta, tool, action.split("[")[0])
+
+
+def build(spec, opmap, fetched):
+    r = Resolver(spec)
+    tool_meta = opmap.get("tools", {})
+    check_confirm(opmap)
     ops_map = opmap.get("ops", {})
     by_skill = {}
     tag_order = []

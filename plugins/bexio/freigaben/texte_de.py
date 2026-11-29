@@ -1,9 +1,9 @@
 # Header line; bump by hand on every text change (see gen.py)
-STAND = 'Stand 2026-09-28 · v9'
+STAND = 'Stand 2026-11-29 · v10'
 # (tool, action) -> German "Was passiert" text, one plain sentence (or two)
 DE = {
 ('bexio_contacts','create'):'Legt einen neuen Kontakt an (Kunde, Lieferant oder Person).',
-('bexio_contacts','update'):'Ändert Angaben eines Kontakts, z.B. Adresse, E-Mail oder IBAN.',
+('bexio_contacts','update'):'Ändert Angaben eines Kontakts, z.B. Adresse oder E-Mail.',
 ('bexio_contacts','delete'):'Löscht einen Kontakt. Nur kurz danach wiederherstellbar.',
 ('bexio_contacts','bulk_create'):'Legt mehrere Kontakte auf einmal an.',
 ('bexio_contacts','restore'):'Holt einen eben gelöschten Kontakt zurück.',

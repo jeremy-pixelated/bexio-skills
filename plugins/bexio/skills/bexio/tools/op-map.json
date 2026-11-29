@@ -2,6 +2,7 @@
  "generated_by": "connector tool mapping (operationId -> tool.action)",
  "tools": {
   "bexio_contacts": {
+   "read": ["get", "list", "search"],
    "write": [
     "create",
     "update",
@@ -15,6 +16,7 @@
    "confirm": []
   },
   "bexio_contact_relations": {
+   "read": ["get", "list", "search"],
    "write": [
     "create",
     "update",
@@ -26,6 +28,7 @@
    "confirm": []
   },
   "bexio_contact_groups": {
+   "read": ["get", "list", "search"],
    "write": [
     "create",
     "update",
@@ -37,11 +40,13 @@
    "confirm": []
   },
   "bexio_contact_sectors": {
+   "read": ["list", "search"],
    "write": [],
    "destructive": [],
    "confirm": []
   },
   "bexio_additional_addresses": {
+   "read": ["get", "list", "search"],
    "write": [
     "create",
     "update",
@@ -53,6 +58,7 @@
    "confirm": []
   },
   "bexio_quotes": {
+   "read": ["get", "list", "pdf", "search"],
    "write": [
     "create",
     "update",
@@ -77,6 +83,7 @@
    ]
   },
   "bexio_orders": {
+   "read": ["get", "get_repetition", "list", "pdf", "search"],
    "write": [
     "create",
     "update",
@@ -95,6 +102,7 @@
    ]
   },
   "bexio_deliveries": {
+   "read": ["get", "list"],
    "write": [
     "issue"
    ],
@@ -102,6 +110,7 @@
    "confirm": []
   },
   "bexio_invoices": {
+   "read": ["get", "list", "pdf", "search"],
    "write": [
     "create",
     "update",
@@ -122,6 +131,7 @@
    ]
   },
   "bexio_invoice_payments": {
+   "read": ["get", "list"],
    "write": [
     "create",
     "delete"
@@ -132,6 +142,7 @@
    "confirm": []
   },
   "bexio_invoice_reminders": {
+   "read": ["get", "list", "pdf", "search"],
    "write": [
     "create",
     "delete",
@@ -148,6 +159,7 @@
    ]
   },
   "bexio_document_positions": {
+   "read": ["get", "list"],
    "write": [
     "create",
     "update",
@@ -159,6 +171,7 @@
    "confirm": []
   },
   "bexio_document_comments": {
+   "read": ["get", "list"],
    "write": [
     "create"
    ],
@@ -166,11 +179,13 @@
    "confirm": []
   },
   "bexio_document_settings": {
+   "read": ["list_settings", "list_templates"],
    "write": [],
    "destructive": [],
    "confirm": []
   },
   "bexio_bills": {
+   "read": ["get", "list", "validate_document_number"],
    "write": [
     "create",
     "update",
@@ -186,6 +201,7 @@
    ]
   },
   "bexio_expenses": {
+   "read": ["get", "list", "validate_document_number"],
    "write": [
     "create",
     "update",
@@ -199,6 +215,7 @@
    "confirm": []
   },
   "bexio_purchase_orders": {
+   "read": ["get", "list"],
    "write": [
     "create",
     "update",
@@ -210,6 +227,7 @@
    "confirm": []
   },
   "bexio_outgoing_payments": {
+   "read": ["get", "list"],
    "write": [
     "create",
     "update",
@@ -224,6 +242,7 @@
    ]
   },
   "bexio_accounting": {
+   "read": ["get", "list", "search"],
    "write": [
     "create",
     "delete"
@@ -236,6 +255,7 @@
    ]
   },
   "bexio_currencies": {
+   "read": ["get", "list", "list_codes", "list_exchange_rates"],
    "write": [
     "create",
     "update",
@@ -247,6 +267,7 @@
    "confirm": []
   },
   "bexio_manual_entries": {
+   "read": ["get_file", "list", "list_files", "next_reference_number"],
    "write": [
     "create",
     "update",
@@ -261,11 +282,13 @@
    "confirm": []
   },
   "bexio_bank_accounts": {
+   "read": ["get", "list"],
    "write": [],
    "destructive": [],
    "confirm": []
   },
   "bexio_banking_payments": {
+   "read": ["get", "list"],
    "write": [
     "create",
     "update",
@@ -281,6 +304,7 @@
    ]
   },
   "bexio_items": {
+   "read": ["get", "list", "search"],
    "write": [
     "create",
     "update",
@@ -292,11 +316,13 @@
    "confirm": []
   },
   "bexio_stock": {
+   "read": ["list_areas", "list_locations", "search_areas", "search_locations"],
    "write": [],
    "destructive": [],
    "confirm": []
   },
   "bexio_projects": {
+   "read": ["get", "list", "list_statuses", "list_types", "search"],
    "write": [
     "create",
     "update",
@@ -310,6 +336,7 @@
    "confirm": []
   },
   "bexio_project_planning": {
+   "read": ["get", "list"],
    "write": [
     "create",
     "update",
@@ -321,6 +348,7 @@
    "confirm": []
   },
   "bexio_timesheets": {
+   "read": ["get", "list", "list_statuses", "search"],
    "write": [
     "create",
     "update",
@@ -332,6 +360,7 @@
    "confirm": []
   },
   "bexio_files": {
+   "read": ["download", "get", "list", "preview", "search", "usage"],
    "write": [
     "upload",
     "update",
@@ -343,6 +372,7 @@
    "confirm": []
   },
   "bexio_master_data": {
+   "read": ["get", "list", "search"],
    "write": [
     "create",
     "update",
@@ -354,11 +384,13 @@
    "confirm": []
   },
   "bexio_company_profile": {
+   "read": ["get", "list"],
    "write": [],
    "destructive": [],
    "confirm": []
   },
   "bexio_notes": {
+   "read": ["get", "list", "search"],
    "write": [
     "create",
     "update",
@@ -370,6 +402,7 @@
    "confirm": []
   },
   "bexio_tasks": {
+   "read": ["get", "list", "list_priorities", "list_statuses", "search"],
    "write": [
     "create",
     "update",
@@ -381,6 +414,7 @@
    "confirm": []
   },
   "bexio_users": {
+   "read": ["get", "get_fictional", "list", "list_fictional", "me", "permissions"],
    "write": [
     "create_fictional",
     "update_fictional",

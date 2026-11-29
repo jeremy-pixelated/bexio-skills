@@ -24,7 +24,7 @@ if skill_gated != data_gated or len(data_gated) != N_GATED or len(skill_rows) !=
 cls_drift = sorted(k for k in data_gated if skill_rows[k] != data_cls[k])
 if cls_drift:
     sys.exit(f'class drift vs core §3.1: {[(k, skill_rows[k], data_cls[k]) for k in cls_drift]}')
-reference['check_confirm'](json.loads((TOOLS / 'op-map.json').read_text())['tools'])
+reference['check_confirm'](json.loads((TOOLS / 'op-map.json').read_text()))
 ref_cls = reference['GATE_CLASS']
 if ref_cls != data_cls:
     drift = sorted(k for k in ref_cls.keys() | data_cls.keys() if ref_cls.get(k) != data_cls.get(k))

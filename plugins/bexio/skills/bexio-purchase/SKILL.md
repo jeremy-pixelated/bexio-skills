@@ -17,6 +17,7 @@ Core `bexio` first; route by §8. Read `references/payloads.md` before building 
 - `limit` max 500, `page` from 1 · `search_term` 3 to 255 chars · amounts max 2 decimals.
 - `contact_partner_id` beyond "contact id": n.d. → copy from same supplier's earlier bill; none → ask.
 - `payment` object in create / update (IBAN | MANUAL | QR, execution date, amount …): Bexio effect n.d. → gated as payment (core §3.1) · default: leave out, pay via `bexio_outgoing_payments`.
+- Create: `line_items[].title` max 80 chars · no `split_into_line_items` · the real POST answers 400 on either, `dry_run` passes both (dry_run is not full API validation).
 - Update = full payload + `split_into_line_items` · line / discount ids: existing only, null id = new line · full list from fresh `get`.
 - Update outside DRAFT: spec "only 'file_id' and 'payment' will be updated", rest silently ignored · PUT schema has no `file_id` → only `payment` applies · connector ⚑ `non_draft_fields_ignored`.
 - To BOOKED needs:
@@ -25,6 +26,7 @@ Core `bexio` first; route by §8. Read `references/payloads.md` before building 
   - `document_no` set + unique among non-draft bills (`validate_document_number`; drafts may share one)
   - `booking_account_id` every line; no locked system asset / liability / closing account (2201 = exception)
   - tax per year's VAT method: effective → pre-tax types · net tax → only `pre_regards_*` · not VAT-subject → `tax_id` null · digits 415 / 420 forbidden
+- `update_status` → BOOKED: `dry_run` first. A flag such as `period_unknown` ("no VAT period contains the booking date") is acknowledged only after the user has seen it or a standing release covers it, even when the earlier go named the goal ("land it in banking"): show flag + options (confirm, or clarify the VAT period setup with the bookkeeper first), stop, no payment (it needs a non-DRAFT bill).
 - Back to DRAFT: BOOKED + `bill_date` year open · API with payments present: n.d. → skill pre-check.
 - `execute_action` `bill_action: DUPLICATE` → new draft · `delete` only DRAFT.
 
@@ -38,7 +40,8 @@ Core `bexio` first; route by §8. Read `references/payloads.md` before building 
 - `amount` ≤ bill `pending_amount`; `currency_code` = bill currency.
 - IBAN: `fee_type` `NO_FEE`: domestic receiver IBAN only · `message` not allowed for QR.
 - QR `reference_no`: if given, valid QR reference (QR-IBAN) or creditor reference (normal IBAN) · required? n.d. → send when the QR bill has one.
-- `execution_date` ≥ `bill_date`, open business year · IBAN / QR: today or later, no weekend.
+- `execution_date` ≥ `bill_date`, open business year · IBAN / QR: today or later, no weekend · due date on a weekend → last working day before it.
+- Swiss bill PDF with a bank-transfer block AND a QR part shows two IBANs of one account (normal IBAN + QR-IBAN, same account digits): `QR` payment takes the QR part's IBAN + QR reference (27 digits, spaces removed) · IBAN line compares against `receiver_iban` of the supplier's earlier outgoing payment (`get` on it), which also carries the sender block (`sender_bank_account_id`, `sender_iban`, `sender_name`, street, postcode, city, bc no, bank name) to copy.
 - Skonto: two creates, one batch:
   - paid amount (IBAN / QR / MANUAL)
   - discount: `payment_type: CASH_DISCOUNT` (no `sender_bank_account_id`, no sender / receiver fields) · never covers the bill alone

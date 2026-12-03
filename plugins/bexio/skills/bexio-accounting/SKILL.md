@@ -17,7 +17,7 @@ Core `bexio` first. Use core §8 for routing and `reference.md` for per-op detai
 ## Manual entries (`bexio_manual_entries`)
 - `reference_nr` ≤80 · `description` ≤255 · `add_file` max 12 MB.
 - Amounts booked gross incl. VAT (UI help; API text silent) → say "gross" in report.
-- Update (PUT): `type`, `date`, `entries` required; `id` + `entries[].id` identify entry + lines · omitted line: n.d. → always send ALL lines with ids, fresh read.
+- Update (PUT): `type`, `date`, `entries` required; `id` + `entries[].id` identify entry + lines · omitted line: n.d. → always send ALL lines with ids, fresh read · `reference_nr` omitted → Bexio clears it → always resend the old `reference_nr`, read back after the update.
 - Delete: permanent, removes file links, NO reversal booking · period reported → propose reversing entry.
 - List: only `limit` / `offset` (no date, account, reference filter) → journal for period slices.
 - `delete_file` = unlink only.
